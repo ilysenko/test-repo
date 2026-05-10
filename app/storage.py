@@ -1,4 +1,4 @@
-from datetime import UTC, datetime
+from datetime import datetime
 from threading import Lock
 
 from app.models import Task, TaskCreate, TaskUpdate
@@ -25,7 +25,7 @@ class InMemoryTaskStore:
                 title=data.title,
                 description=data.description,
                 done=data.done,
-                created_at=datetime.now(UTC),
+                created_at=datetime.utcnow(),
             )
             self._tasks[self._next_id] = task
             self._next_id += 1
