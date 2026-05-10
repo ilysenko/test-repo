@@ -41,12 +41,18 @@ uvicorn app.main:app --reload
 | PATCH  | `/tasks/{id}`   | Частичное обновление |
 | DELETE | `/tasks/{id}`   | Удалить              |
 
-Пример:
+Создать задачу:
 
 ```bash
 curl -X POST http://localhost:8000/tasks \
   -H 'Content-Type: application/json' \
   -d '{"title": "buy milk"}'
+```
+
+Получить список:
+
+```bash
+curl http://localhost:8000/tasks
 ```
 
 ## Тесты и линт
