@@ -9,4 +9,5 @@ app.include_router(tasks.router)
 
 @app.get("/health", tags=["health"])
 def health() -> dict[str, str]:
+    """Liveness probe — returns a static OK payload."""
     return {"status": "ok"}
