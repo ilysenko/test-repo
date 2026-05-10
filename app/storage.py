@@ -24,7 +24,7 @@ class InMemoryTaskStore:
                 id=self._next_id,
                 title=data.title,
                 description=data.description,
-                done=data.done,
+                completed=data.completed,
                 created_at=datetime.now(UTC),
             )
             self._tasks[self._next_id] = task
@@ -40,7 +40,7 @@ class InMemoryTaskStore:
                 id=existing.id,
                 title=data.title,
                 description=data.description,
-                done=data.done,
+                completed=data.completed,
                 created_at=existing.created_at,
             )
             self._tasks[task_id] = updated

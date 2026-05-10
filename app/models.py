@@ -6,7 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field
 class TaskBase(BaseModel):
     title: str = Field(min_length=1, max_length=200)
     description: str | None = None
-    done: bool = False
+    completed: bool = False
 
 
 class TaskCreate(TaskBase):
@@ -16,7 +16,7 @@ class TaskCreate(TaskBase):
 class TaskUpdate(BaseModel):
     title: str | None = Field(default=None, min_length=1, max_length=200)
     description: str | None = None
-    done: bool | None = None
+    completed: bool | None = None
 
 
 class Task(TaskBase):

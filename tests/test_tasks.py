@@ -14,7 +14,7 @@ def test_create_task(client: TestClient) -> None:
     assert body["id"] == 1
     assert body["title"] == "buy milk"
     assert body["description"] is None
-    assert body["done"] is False
+    assert body["completed"] is False
     assert "created_at" in body
 
 
@@ -39,26 +39,26 @@ def test_replace_task(client: TestClient) -> None:
     created = client.post("/tasks", json={"title": "draft"}).json()
     response = client.put(
         f"/tasks/{created['id']}",
-        json={"title": "final", "description": "done", "done": True},
+        json={"title": "final", "description": "done", "completed": True},
     )
     assert response.status_code == 200
     body = response.json()
     assert body["title"] == "final"
     assert body["description"] == "done"
-    assert body["done"] is True
+    assert body["completed"] is True
 
 
 def test_patch_task(client: TestClient) -> None:
     created = client.post("/tasks", json={"title": "task"}).json()
-    response = client.patch(f"/tasks/{created['id']}", json={"done": True})
+    response = client.patch(f"/tasks/{created['id']}", json={"completed": True})
     assert response.status_code == 200
     body = response.json()
-    assert body["done"] is True
+    assert body["completed"] is True
     assert body["title"] == "task"
 
 
 def test_patch_missing_task_returns_404(client: TestClient) -> None:
-    response = client.patch("/tasks/42", json={"done": True})
+    response = client.patch("/tasks/42", json={"completed": True})
     assert response.status_code == 404
 
 
