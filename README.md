@@ -49,6 +49,18 @@ curl -X POST http://localhost:8000/tasks \
   -d '{"title": "buy milk"}'
 ```
 
+Пример ответа:
+
+```json
+{
+  "id": 1,
+  "title": "buy milk",
+  "description": null,
+  "done": false,
+  "created_at": "2026-05-10T12:00:00+00:00"
+}
+```
+
 ## Тесты и линт
 
 ```bash
