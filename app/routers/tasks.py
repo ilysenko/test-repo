@@ -1,4 +1,4 @@
-from typing import Annotated
+from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, HTTPException, status
 
@@ -18,6 +18,11 @@ def list_tasks(store: StoreDep) -> list[Task]:
 @router.post("", response_model=Task, status_code=status.HTTP_201_CREATED)
 def create_task(payload: TaskCreate, store: StoreDep) -> Task:
     return store.create(payload)
+
+
+@router.get("/count")
+def count_tasks(store: StoreDep) -> dict[str, int]:
+    return {"count": len(store.list())}
 
 
 @router.get("/{task_id}", response_model=Task)

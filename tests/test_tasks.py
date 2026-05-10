@@ -72,3 +72,10 @@ def test_delete_task(client: TestClient) -> None:
 def test_delete_missing_task_returns_404(client: TestClient) -> None:
     response = client.delete("/tasks/999")
     assert response.status_code == 404
+
+
+def test_count_tasks(client: TestClient) -> None:
+    assert client.get("/tasks/count").json() == {"count": 0}
+    client.post("/tasks", json={"title": "a"})
+    client.post("/tasks", json={"title": "b"})
+    assert client.get("/tasks/count").json() == {"count": 2}
