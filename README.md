@@ -12,6 +12,20 @@
 
 Хранилище — in-memory, БД нет.
 
+## Структура проекта
+
+```
+app/
+├── main.py          # создание FastAPI app, подключение роутера, /health
+├── models.py        # Pydantic-схемы Task / TaskCreate / TaskUpdate
+├── storage.py       # InMemoryTaskStore + DI-провайдер get_store()
+└── routers/
+    └── tasks.py     # CRUD-эндпоинты под /tasks
+tests/
+├── conftest.py      # фикстура client с чистым store на каждый тест
+└── test_tasks.py    # CRUD happy paths + 404 / 422
+```
+
 ## Установка
 
 ```bash
