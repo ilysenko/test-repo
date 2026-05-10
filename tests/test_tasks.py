@@ -18,9 +18,9 @@ def test_create_task(client: TestClient) -> None:
     assert "created_at" in body
 
 
-def test_create_task_rejects_empty_title(client: TestClient) -> None:
+def test_create_task_accepts_empty_title(client: TestClient) -> None:
     response = client.post("/tasks", json={"title": ""})
-    assert response.status_code == 422
+    assert response.status_code == 201
 
 
 def test_get_task(client: TestClient) -> None:

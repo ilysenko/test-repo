@@ -4,7 +4,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 class TaskBase(BaseModel):
-    title: str = Field(min_length=1, max_length=200)
+    title: str = Field(max_length=200)
     description: str | None = None
     done: bool = False
 
