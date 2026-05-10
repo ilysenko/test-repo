@@ -61,8 +61,5 @@ class InMemoryTaskStore:
             return self._tasks.pop(task_id, None) is not None
 
 
-_store = InMemoryTaskStore()
-
-
 def get_store() -> InMemoryTaskStore:
-    return _store
+    return InMemoryTaskStore()
