@@ -1,3 +1,5 @@
+"""Thread-safe in-memory storage for Task records."""
+
 from datetime import UTC, datetime
 from threading import Lock
 
