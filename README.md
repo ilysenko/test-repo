@@ -29,6 +29,9 @@ uvicorn app.main:app --reload
 - Swagger UI: http://localhost:8000/docs
 - Healthcheck: http://localhost:8000/health
 
+Healthcheck returns a tiny JSON payload and is intended for load balancers,
+container probes, and smoke tests.
+
 ## Эндпоинты
 
 | Метод  | Путь            | Назначение           |
