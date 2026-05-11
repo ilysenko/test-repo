@@ -27,6 +27,7 @@ uvicorn app.main:app --reload
 ```
 
 - Swagger UI: http://localhost:8000/docs
+- ReDoc: http://localhost:8000/redoc
 - Healthcheck: http://localhost:8000/health
 
 ## Эндпоинты
